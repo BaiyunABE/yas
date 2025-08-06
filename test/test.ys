@@ -1,0 +1,33 @@
+    halt
+    nop
+array:
+    rrmovq %rax               , %rcx
+    cmovle %rdx               , %rbx
+    cmovl  %rsp               , %rbp
+    cmove  %rsi               , %rdi
+    cmovne %r8                , %r9
+    cmovge %r10               , %r11
+    cmovg  %r12               , %r13
+    irmovq stack              , %rsp
+    rmmovq %rdi               , array(%rsi)
+    mrmovq -1(%rsi)           , %rdi
+    addq   %r14               , %rax
+    subq   %rax               , %rax
+    andq   %rax               , %rax
+    xorq   %rax               , %rax
+    irmovq $0x0011223344556677, %rdi
+    rmmovq %rdi               , (%rsi)
+    mrmovq 0(%rsi)            , %rdi
+main:
+    jmp    main
+    jle    $0x8899aabbccddeeff
+    jl     $0x0011223344556677
+    je     $0x8899aabbccddeeff
+    jne    $0x0011223344556677
+    jge    $0x8899aabbccddeeff
+    jg     $0x0011223344556677
+    call   $0x8899aabbccddeeff
+    ret
+    pushq  %rsp
+    popq   %rsp
+stack:

@@ -1,0 +1,20 @@
+l0:
+  irmovq l0,%rax
+l1:
+  irmovq l1,%rax
+l2:
+  irmovq l2,%rax
+l3:
+  irmovq l3,%rax
+l4:
+  irmovq l4,%rax
+l5:
+  irmovq l5,%rax
+l6:
+  irmovq l6,%rax
+l7:
+  irmovq l7,%rax
+l8:
+  irmovq l8,%rax
+l9:
+  irmovq l9,%rax
